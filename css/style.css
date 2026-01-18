@@ -541,6 +541,37 @@ footer p {
     transform: translate(3px, -3px);
 }
 
+.contact-socials {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+.contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    padding-bottom: 5px;
+}
+
+.contact-social-link span {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-social-link:hover {
+    color: #666666;
+}
+
+.contact-social-link:hover span {
+    transform: translate(3px, -3px);
+}
+
 .contact-info-simple a {
     color: #1a1a1a;
     text-decoration: none;
@@ -853,12 +884,12 @@ body.page-exit .bottom-overlay {
     transform-origin: center;
     transform: translateZ(0);
     will-change: transform;
-    color: #999999;
+    color: #1a1a1a;
 }
 
 .accordion-btn:hover .accordion-icon {
     transform: scale(1.15) translateZ(0);
-    color: #1a1a1a;
+    color: #666666;
 }
 
 .accordion-btn[aria-expanded="true"] .accordion-icon {

@@ -83,7 +83,7 @@
 
         <footer class="footer-extended">
             <div class="footer-links">
-                <a href="/impressum/" class="active">Impressum</a>
+                <span class="active">Impressum</span>
                 <a href="/datenschutz/">Datenschutz</a>
             </div>
         </footer>
@@ -142,7 +142,7 @@
             sessionStorage.setItem('scrollToTop', 'true');
             document.body.classList.add('page-exit-down');
             setTimeout(() => {
-                window.history.back();
+                window.location.href = '/';
             }, 500);
         };
 

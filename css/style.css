@@ -329,6 +329,7 @@ footer p {
 }
 
 .footer-links a,
+.footer-links span,
 .footer-right a {
     font-size: 0.9rem;
     color: #999999;
@@ -337,9 +338,9 @@ footer p {
 }
 
 .footer-links a:hover,
-.footer-links a.active,
+.footer-links .active,
 .footer-right a:hover,
-.footer-right a.active {
+.footer-right .active {
     color: #1a1a1a;
 }
 
@@ -1248,9 +1249,6 @@ body.page-exit .bottom-overlay {
     color: #666666;
 }
 
-.footer-extended a.active {
-    color: #1a1a1a;
-}
 
 @media (max-width: 768px) {
     .legal-page-main {

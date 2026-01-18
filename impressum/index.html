@@ -5,8 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impressum – Mydlak Architektur</title>
-    <meta name="description"
-        content="Impressum der Mydlak Architektur GmbH, Via Prau da Cuort 6, 7153 Falera, Graubünden">
+    <meta name="description" content="Impressum der Mydlak Architektur GmbH, Falera.">
+
+    <!-- Social Sharing Metadata -->
+    <meta property="og:site_name" content="Mydlak Architektur">
+    <meta property="og:title" content="Impressum | Mydlak Architektur">
+    <meta property="og:description" content="Rechtliche Informationen und Kontaktangaben.">
+    <meta property="og:type" content="website">
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://umami-ten-liart.vercel.app/script.js"
@@ -36,7 +42,7 @@
                     Mydlak Architektur GmbH<br>
                     Via Prau da Cuort 6<br>
                     7153 Falera</p>
-                <a href="mailto:justyna@mydlak.ch">Email</a>
+                <a href="mailto:justyna@mydlak.ch" class="contact-email">Email <span>↗</span></a>
             </div>
         </div>
     </div>
@@ -219,7 +225,7 @@
                         <h2>Kontakt</h2>
                         <div class="contact-info-simple">
                             <p>${name}<br>${title}<br>${company}<br>${address}</p>
-                            <a href="mailto:${email}">Email</a>
+                            <a href="mailto:${email}" class="contact-email">Email <span>↗</span></a>
                         </div>`;
                 })
                 .catch(err => {

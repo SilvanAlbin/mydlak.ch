@@ -5,7 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Büro - Mydlak Architektur</title>
-    <meta name="description" content="Mydlak Architektur - Büro und Projekte">
+    <meta name="description" content="Mydlak Architektur - Über unser Büro und unsere Arbeitsweise.">
+
+    <!-- Social Sharing Metadata -->
+    <meta property="og:site_name" content="Mydlak Architektur">
+    <meta property="og:title" content="Büro | Mydlak Architektur">
+    <meta property="og:description" content="Einblicke in unsere Vision, unser Team und offene Stellen in Falera.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mydlak.ch/buero/">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://umami-ten-liart.vercel.app/script.js"
@@ -35,7 +44,7 @@
                     Mydlak Architektur GmbH<br>
                     Via Prau da Cuort 6<br>
                     7153 Falera</p>
-                <a href="mailto:justyna@mydlak.ch">Email</a>
+                <a href="mailto:justyna@mydlak.ch" class="contact-email">Email <span>↗</span></a>
             </div>
         </div>
     </div>
@@ -234,7 +243,7 @@
                         <h2>Kontakt</h2>
                         <div class="contact-info-simple">
                             <p>${name}<br>${title}<br>${company}<br>${address}</p>
-                            <a href="mailto:${email}">Email</a>
+                            <a href="mailto:${email}" class="contact-email">Email <span>↗</span></a>
                         </div>`;
                 })
                 .catch(err => {

@@ -526,6 +526,21 @@ footer p {
     letter-spacing: 0.2px;
 }
 
+.contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-email span {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-email:hover span {
+    transform: translate(3px, -3px);
+}
+
 .contact-info-simple a {
     color: #1a1a1a;
     text-decoration: none;
@@ -834,10 +849,16 @@ body.page-exit .bottom-overlay {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     transform-origin: center;
     transform: translateZ(0);
     will-change: transform;
+    color: #999999;
+}
+
+.accordion-btn:hover .accordion-icon {
+    transform: scale(1.15) translateZ(0);
+    color: #1a1a1a;
 }
 
 .accordion-btn[aria-expanded="true"] .accordion-icon {
@@ -1011,11 +1032,21 @@ body.page-exit .bottom-overlay {
     font-size: 1.1rem;
     line-height: 1;
     color: #1a1a1a;
-    transition: color 0.2s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .job-actions a:hover span {
     color: #666666;
+}
+
+/* Moving with Intent: PDF Down */
+.job-pdf-link:hover span {
+    transform: translateY(4px);
+}
+
+/* Moving with Intent: Apply Outward */
+.job-apply-link:hover span {
+    transform: translate(3px, -3px);
 }
 
 .jobs-intro {
@@ -1150,6 +1181,12 @@ body.page-exit .bottom-overlay {
 
 .back-btn span {
     font-size: 1.2rem;
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.back-btn:hover span {
+    transform: translateX(-5px);
 }
 
 .legal-content h1 {

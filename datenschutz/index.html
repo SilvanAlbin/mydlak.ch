@@ -161,12 +161,10 @@
         backBtn.addEventListener('click', closeAndGoBack);
         closeBtnLegal.addEventListener('click', closeAndGoHome);
 
-        // Remove page-enter class after animation (disabled to keep entry states)
-        /*
         setTimeout(() => {
             document.body.classList.remove('page-enter');
+            document.body.classList.add('page-ready');
         }, 600);
-        */
 
         // Pocketbase helpers & rendering (contact)
         const PB_BASE = 'https://mydlak-pocketbase.fly.dev';

@@ -1231,7 +1231,8 @@ body.page-exit .bottom-overlay {
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.page-enter .legal-content h1 {
+.page-enter .legal-content h1,
+.page-ready .legal-content h1 {
     opacity: 1;
     transform: translateY(0);
     transition-delay: 0.1s;
@@ -1244,25 +1245,30 @@ body.page-exit .bottom-overlay {
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.page-enter .legal-section {
+.page-enter .legal-section,
+.page-ready .legal-section {
     opacity: 1;
     transform: translateY(0);
 }
 
 /* Staggered entry for legal sections */
-.page-enter .legal-section:nth-child(2) {
+.page-enter .legal-section:nth-child(2),
+.page-ready .legal-section:nth-child(2) {
     transition-delay: 0.2s;
 }
 
-.page-enter .legal-section:nth-child(3) {
+.page-enter .legal-section:nth-child(3),
+.page-ready .legal-section:nth-child(3) {
     transition-delay: 0.3s;
 }
 
-.page-enter .legal-section:nth-child(4) {
+.page-enter .legal-section:nth-child(4),
+.page-ready .legal-section:nth-child(4) {
     transition-delay: 0.4s;
 }
 
-.page-enter .legal-section:nth-child(5) {
+.page-enter .legal-section:nth-child(5),
+.page-ready .legal-section:nth-child(5) {
     transition-delay: 0.5s;
 }
 

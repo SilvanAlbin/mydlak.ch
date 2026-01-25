@@ -1,14 +1,27 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutz – Mydlak Architektur</title>
-    <meta name="description" content="Datenschutzerklärung der Mydlak Architektur GmbH. Informationen zum Umgang mit personenbezogenen Daten.">
+    <meta name="description" content="Datenschutzerklärung der Mydlak Architektur GmbH.">
+
+    <!-- Social Sharing Metadata -->
+    <meta property="og:site_name" content="Mydlak Architektur">
+    <meta property="og:title" content="Datenschutz | Mydlak Architektur">
+    <meta property="og:description" content="Informationen zum Umgang mit personenbezogenen Daten.">
+    <meta property="og:type" content="website">
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/css/style.css">
-    <script src="https://umami-ten-liart.vercel.app/script.js" data-website-id="863abb7a-77c4-4a76-b779-dff207e1e91d"></script>
+    <script src="https://umami-ten-liart.vercel.app/script.js"
+        data-website-id="863abb7a-77c4-4a76-b779-dff207e1e91d"></script>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://umami-ten-liart.vercel.app https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://mydlak-pocketbase.fly.dev data:; connect-src 'self' https://mydlak-pocketbase.fly.dev https://umami-ten-liart.vercel.app https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
 </head>
+
 <body class="page-enter legal-page-body">
     <nav class="main-nav">
         <div class="nav-content">
@@ -24,15 +37,15 @@
     <div class="contact-overlay" id="contact-overlay"></div>
     <div class="contact-panel" id="contact-panel">
         <button class="close-btn" id="close-btn">&times;</button>
-        <div class="contact-panel-content">
+        <div class="contact-panel-content" id="contact-content">
             <h2>Kontakt</h2>
             <div class="contact-info-simple">
                 <p>Justyna Mydlak<br>
-                MSc Architektin USI AAM<br>
-                Mydlak Architektur GmbH<br>
-                Via Prau da Cuort 6<br>
-                7153 Falera<br>
-                <a href="mailto:justyna@mydlak.ch">Email</a></p>
+                    MSc Architektin USI AAM<br>
+                    Mydlak Architektur GmbH<br>
+                    Via Prau da Cuort 6<br>
+                    7153 Falera</p>
+                <a href="mailto:justyna@mydlak.ch" class="contact-email">Email <span>↗</span></a>
             </div>
         </div>
     </div>
@@ -40,39 +53,66 @@
     <div class="container">
         <main class="legal-page-main">
             <button class="legal-close-btn" id="close-btn-legal">&times;</button>
-            
+
             <article class="legal-content">
                 <h1>Datenschutz</h1>
-                
+
                 <section class="legal-section">
                     <h2>Informationen zum Datenschutz</h2>
-                    <p>Diese Website nutzt datenschutzfreundliche Analysedienste (Umami und Cloudflare Web Analytics), um die Nutzung der Website zu verstehen und zu verbessern. Dabei werden keine personenbezogenen Daten erfasst und keine Cookies gespeichert. Es werden lediglich anonymisierte Statistiken wie Seitenaufrufe und verwendete Browser erhoben.</p>
-                                    </section>
+                    <p>Diese Website nutzt datenschutzfreundliche Analysedienste (Umami und Cloudflare Web Analytics),
+                        um die Nutzung der Website zu verstehen und zu verbessern. Dabei werden keine personenbezogenen
+                        Daten erfasst und keine Cookies gespeichert. Es werden lediglich anonymisierte Statistiken wie
+                        Seitenaufrufe und verwendete Browser erhoben.</p>
+                </section>
 
                 <section class="legal-section">
                     <h2>Verantwortliche Stelle</h2>
                     <p>Mydlak Architektur GmbH<br>
-                    Via Prau da Cuort 6<br>
-                    7153 Falera<br>
-                    Schweiz<br>
-                    <a href="mailto:info@mydlak.ch">info@mydlak.ch</a></p>
+                        Via Prau da Cuort 6<br>
+                        7153 Falera<br>
+                        Schweiz<br>
+                        <a href="mailto:info@mydlak.ch">info@mydlak.ch</a>
+                    </p>
                 </section>
 
                 <section class="legal-section">
                 </section>
             </article>
-            
+
             <button class="back-btn" id="back-btn">
                 <span>←</span> Zurück
             </button>
         </main>
-        
+
         <footer class="footer-extended">
             <div class="footer-links">
                 <a href="/impressum/">Impressum</a>
-                <a href="/datenschutz/" class="active">Datenschutz</a>
+                <span class="active">Datenschutz</span>
             </div>
         </footer>
+
+        <div class="footer-social">
+            <a href="https://www.linkedin.com/in/justyna-mydlak-65302b86/?locale=en" target="_blank"
+                rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+            </a>
+            <a href="mailto:justyna@mydlak.ch" class="social-icon" aria-label="Email">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+            </a>
+            <a href="https://www.instagram.com/xmydelkox/" target="_blank" rel="noopener noreferrer" class="social-icon"
+                aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                </svg>
+            </a>
+        </div>
     </div>
 
     <script>
@@ -122,16 +162,16 @@
         // Back button and close button with slide-down transition
         const backBtn = document.getElementById('back-btn');
         const closeBtnLegal = document.getElementById('close-btn-legal');
-        
+
         const closeAndGoBack = () => {
             trackEvent('back-from-datenschutz');
             sessionStorage.setItem('scrollToTop', 'true');
             document.body.classList.add('page-exit-down');
             setTimeout(() => {
-                window.history.back();
+                window.location.href = '/';
             }, 500);
         };
-        
+
         const closeAndGoHome = () => {
             trackEvent('close-from-datenschutz');
             document.body.classList.add('page-exit-down');
@@ -139,17 +179,87 @@
                 window.location.href = '/';
             }, 500);
         };
-        
+
         backBtn.addEventListener('click', closeAndGoBack);
         closeBtnLegal.addEventListener('click', closeAndGoHome);
 
-        // Remove page-enter class after animation
         setTimeout(() => {
             document.body.classList.remove('page-enter');
+            document.body.classList.add('page-ready');
         }, 600);
+
+        // Pocketbase helpers & rendering (contact)
+        const PB_BASE = 'https://mydlak-pocketbase.fly.dev';
+
+        async function fetchCollectionFirst(collection) {
+            const url = `${PB_BASE}/api/collections/${collection}/records?perPage=1`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`Failed to fetch ${collection}`);
+            const data = await res.json();
+            return (data && Array.isArray(data.items) && data.items.length) ? data.items[0] : null;
+        }
+
+        (function initLegalContent() {
+            const el = document.querySelector('.legal-content');
+            if (!el) return;
+
+            // Fetch by slug
+            const slug = 'datenschutz';
+            const url = `${PB_BASE}/api/collections/legal/records?filter=(slug='${slug}')&perPage=1`;
+
+            fetch(url)
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    const rec = (data && data.items && data.items.length) ? data.items[0] : null;
+                    if (!rec || !rec.content) return;
+
+                    const title = rec.title || 'Datenschutz';
+                    const safeContent = DOMPurify.sanitize(rec.content);
+                    const safeTitle = DOMPurify.sanitize(title);
+                    el.innerHTML = `<h1>${safeTitle}</h1>${safeContent}`;
+                })
+                .catch(err => console.log('legal load error', err));
+        })();
+
+        (function initContact() {
+            const el = document.getElementById('contact-content');
+            if (!el) return;
+
+            fetchCollectionFirst('contact')
+                .then(rec => {
+                    if (!rec) return;
+                    if (rec.html) {
+                        el.innerHTML = DOMPurify.sanitize(rec.html);
+                        return;
+                    }
+                    const name = rec.name || 'Justyna Mydlak';
+                    const title = rec.title || 'MSc Architektin USI AAM';
+                    const company = rec.company || 'Mydlak Architektur GmbH';
+                    const address = rec.address || 'Via Prau da Cuort 6<br>7153 Falera';
+                    const email = rec.email || 'justyna@mydlak.ch';
+
+                    const safeName = DOMPurify.sanitize(name);
+                    const safeTitle = DOMPurify.sanitize(title);
+                    const safeCompany = DOMPurify.sanitize(company);
+                    const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
+                    const safeEmail = DOMPurify.sanitize(email);
+
+                    el.innerHTML = `
+                        <h2>Kontakt</h2>
+                        <div class="contact-info-simple">
+                            <p>${safeName}<br>${safeTitle}<br>${safeCompany}<br>${safeAddress}</p>
+                            <a href="mailto:${safeEmail}" class="contact-email">Email <span>↗</span></a>
+                        </div>`;
+                })
+                .catch(err => {
+                    console.log('contact load error', err);
+                });
+        })();
     </script>
     <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "25c2069b2f03483c8a41850f2fc04774"}'></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "25c2069b2f03483c8a41850f2fc04774"}'></script>
     <!-- End Cloudflare Web Analytics -->
 </body>
+
 </html>

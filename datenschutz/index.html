@@ -242,14 +242,28 @@
                     const safeTitle = DOMPurify.sanitize(title);
                     const safeCompany = DOMPurify.sanitize(company);
                     const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
-                    const safeEmail = DOMPurify.sanitize(email);
+                    
+                    // Validate email format with robust regex
+                    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                    const validEmail = emailRegex.test(email) ? email : 'justyna@mydlak.ch';
 
+                    // Build the contact section using DOM APIs for safety
                     el.innerHTML = `
                         <h2>Kontakt</h2>
                         <div class="contact-info-simple">
                             <p>${safeName}<br>${safeTitle}<br>${safeCompany}<br>${safeAddress}</p>
-                            <a href="mailto:${safeEmail}" class="contact-email">Email <span>↗</span></a>
                         </div>`;
+                    
+                    // Create email link safely using DOM APIs
+                    const contactDiv = el.querySelector('.contact-info-simple');
+                    const emailLink = document.createElement('a');
+                    emailLink.href = 'mailto:' + encodeURIComponent(validEmail);
+                    emailLink.className = 'contact-email';
+                    emailLink.textContent = 'Email ';
+                    const arrow = document.createElement('span');
+                    arrow.textContent = '↗';
+                    emailLink.appendChild(arrow);
+                    contactDiv.appendChild(emailLink);
                 })
                 .catch(err => {
                     console.log('contact load error', err);

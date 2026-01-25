@@ -224,7 +224,10 @@
                     const safeName = DOMPurify.sanitize(name);
                     const safeTitle = DOMPurify.sanitize(title);
                     const safeBio = DOMPurify.sanitize(bio);
-                    const safeEmail = DOMPurify.sanitize(email);
+                    
+                    // Validate email format with robust regex
+                    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                    const validEmail = emailRegex.test(email) ? email : 'justyna@mydlak.ch';
 
                     // file fields in Pocketbase are arrays of filenames under record[field]
                     const fileField = rec.image || rec.avatar || rec.photo || null;
@@ -253,7 +256,7 @@
 
                     const heading = document.createElement('h3');
                     const link = document.createElement('a');
-                    link.href = `mailto:${safeEmail}`;
+                    link.href = 'mailto:' + encodeURIComponent(validEmail);
                     link.className = 'profile-name-link';
                     link.textContent = safeName;
                     heading.appendChild(link);

@@ -20,6 +20,9 @@
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://umami-ten-liart.vercel.app/script.js"
         data-website-id="863abb7a-77c4-4a76-b779-dff207e1e91d"></script>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://umami-ten-liart.vercel.app https://static.cloudflareinsights.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://mydlak-pocketbase.fly.dev data:; connect-src 'self' https://mydlak-pocketbase.fly.dev https://umami-ten-liart.vercel.app https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"></script>
 </head>
 
 <body>
@@ -192,7 +195,7 @@
                 .then(rec => {
                     if (!rec) return;
                     if (rec.html) {
-                        el.innerHTML = rec.html;
+                        el.innerHTML = DOMPurify.sanitize(rec.html);
                         return;
                     }
 
@@ -201,22 +204,28 @@
                     const bio = rec.bio || '';
                     const email = rec.email || 'justyna@mydlak.ch';
 
+                    const safeName = DOMPurify.sanitize(name);
+                    const safeTitle = DOMPurify.sanitize(title);
+                    const safeBio = DOMPurify.sanitize(bio);
+                    const safeEmail = DOMPurify.sanitize(email);
+
                     // file fields in Pocketbase are arrays of filenames under record[field]
                     const fileField = rec.image || rec.avatar || rec.photo || null;
                     let imageHtml = '';
                     if (fileField && Array.isArray(fileField) && fileField.length > 0) {
                         const filename = fileField[0];
+                        // Encode URI component is already a form of sanitization for the URL part, but good to be safe.
                         const imageUrl = `${PB_BASE}/api/files/profile/${rec.id}/image/${encodeURIComponent(filename)}`;
                         imageHtml = `
                         <div class="profile-image-wrap">
-                            <img class="profile-image" src="${imageUrl}" alt="${name}">
+                            <img class="profile-image" src="${imageUrl}" alt="${safeName}">
                         </div>`;
                     }
 
                     el.innerHTML = `${imageHtml}
-                        <h3><a href="mailto:${email}" class="profile-name-link">${name}</a></h3>
-                        <p class="profile-subtitle">${title}</p>
-                        <p class="profile-bio">${bio}</p>`;
+                        <h3><a href="mailto:${safeEmail}" class="profile-name-link">${safeName}</a></h3>
+                        <p class="profile-subtitle">${safeTitle}</p>
+                        <p class="profile-bio">${safeBio}</p>`;
                 })
                 .catch(err => {
                     console.log('profile load error', err);
@@ -232,7 +241,7 @@
                 .then(rec => {
                     if (!rec) return;
                     if (rec.html) {
-                        el.innerHTML = rec.html;
+                        el.innerHTML = DOMPurify.sanitize(rec.html);
                         return;
                     }
                     const name = rec.name || 'Justyna Mydlak';
@@ -240,10 +249,16 @@
                     const company = rec.company || 'Mydlak Architektur GmbH';
                     const address = rec.address || 'Via Prau da Cuort 6<br>7153 Falera';
                     const email = rec.email || 'justyna@mydlak.ch';
+
+                    const safeName = DOMPurify.sanitize(name);
+                    const safeTitle = DOMPurify.sanitize(title);
+                    const safeCompany = DOMPurify.sanitize(company);
+                    const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
+
                     el.innerHTML = `
                         <h2>Kontakt</h2>
                         <div class="contact-info-simple">
-                            <p>${name}<br>${title}<br>${company}<br>${address}</p>
+                            <p>${safeName}<br>${safeTitle}<br>${safeCompany}<br>${safeAddress}</p>
                         </div>`;
                 })
                 .catch(err => {
@@ -273,16 +288,22 @@
                         let fileLink = '';
                         if (job.pdf) {
                             const fileUrl = `${PB_BASE}/api/files/jobs/${job.id}/${job.pdf}`;
-                            fileLink = `<a href="${fileUrl}" target="_blank" class="job-pdf-link">Inserat (PDF) <span>↓</span></a>`;
+                            fileLink = `<a href="${fileUrl}" target="_blank" rel="noopener noreferrer" class="job-pdf-link">Inserat (PDF) <span>↓</span></a>`;
                         }
+
+                        // Sanitize job inputs
+                        const safeTitle = DOMPurify.sanitize(title);
+                        const safeDesc = DOMPurify.sanitize(desc);
+                        const safeEmail = DOMPurify.sanitize(email);
+                        // Subject is URL encoded, but safeTitle is used.
 
                         html += `
                             <div class="job-item">
-                                <h4 class="job-title">${title}</h4>
-                                <div class="job-description">${desc}</div>
+                                <h4 class="job-title">${safeTitle}</h4>
+                                <div class="job-description">${safeDesc}</div>
                                 <div class="job-actions">
                                     ${fileLink}
-                                    <a href="mailto:${email}?subject=${subject}" class="job-apply-link">Bewerben <span>↗</span></a>
+                                    <a href="mailto:${safeEmail}?subject=${subject}" class="job-apply-link">Bewerben <span>↗</span></a>
                                 </div>
                             </div>`;
                     });

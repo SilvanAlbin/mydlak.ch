@@ -242,14 +242,32 @@
                     const safeTitle = DOMPurify.sanitize(title);
                     const safeCompany = DOMPurify.sanitize(company);
                     const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
-                    const safeEmail = DOMPurify.sanitize(email);
 
                     el.innerHTML = `
                         <h2>Kontakt</h2>
                         <div class="contact-info-simple">
                             <p>${safeName}<br>${safeTitle}<br>${safeCompany}<br>${safeAddress}</p>
-                            <a href="mailto:${safeEmail}" class="contact-email">Email <span>↗</span></a>
                         </div>`;
+
+                    // Create email link using DOM APIs for secure attribute handling
+                    const contactInfo = el.querySelector('.contact-info-simple');
+                    if (contactInfo) {
+                        const emailLink = document.createElement('a');
+                        emailLink.className = 'contact-email';
+                        
+                        // Validate email format before using in mailto
+                        const emailPattern = /^[^\s"<>@]+@[^\s"<>@]+\.[^\s"<>@]+$/;
+                        if (emailPattern.test(email)) {
+                            emailLink.href = `mailto:${email}`;
+                        }
+                        
+                        emailLink.textContent = 'Email ';
+                        const arrow = document.createElement('span');
+                        arrow.textContent = '↗';
+                        emailLink.appendChild(arrow);
+                        
+                        contactInfo.appendChild(emailLink);
+                    }
                 })
                 .catch(err => {
                     console.log('contact load error', err);

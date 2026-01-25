@@ -170,8 +170,8 @@
                     // address might contain <br>, so we allow basic tags but sanitize scripts
                     const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
                     
-                    // Validate email format
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    // Validate email format with robust regex
+                    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
                     const validEmail = emailRegex.test(email) ? email : 'justyna@mydlak.ch';
 
                     el.innerHTML = `
@@ -191,7 +191,7 @@
                     // Create email link safely using DOM APIs
                     const contactDiv = el.querySelector('.contact-info-simple');
                     const emailLink = document.createElement('a');
-                    emailLink.href = `mailto:${encodeURIComponent(validEmail)}`;
+                    emailLink.href = 'mailto:' + encodeURIComponent(validEmail);
                     emailLink.className = 'contact-email';
                     emailLink.textContent = 'Email ';
                     const arrow = document.createElement('span');

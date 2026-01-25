@@ -170,8 +170,8 @@
                     // address might contain <br>, so we allow basic tags but sanitize scripts
                     const safeAddress = DOMPurify.sanitize(address, { ALLOWED_TAGS: ['br', 'b', 'i', 'strong'] });
 
-                    // Validate email format
-                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    // Validate email format (RFC 5322 compliant, rejects dangerous characters)
+                    const emailPattern = /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
                     const validEmail = emailPattern.test(email) ? email : 'justyna@mydlak.ch';
 
                     // Create contact section structure

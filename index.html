@@ -154,10 +154,7 @@
                 .then(rec => {
                     if (!rec) return;
                     if (rec.html) {
-                        if (rec.html) {
-                            el.innerHTML = DOMPurify.sanitize(rec.html);
-                            return;
-                        }
+                        el.innerHTML = DOMPurify.sanitize(rec.html);
                         return;
                     }
                     const name = rec.name || 'Justyna Mydlak';

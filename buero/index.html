@@ -314,7 +314,8 @@
 
                         let fileLink = '';
                         if (job.pdf) {
-                            const fileUrl = `${PB_BASE}/api/files/jobs/${job.id}/${job.pdf}`;
+                            const encodedPdf = encodeURIComponent(job.pdf);
+                            const fileUrl = `${PB_BASE}/api/files/jobs/${job.id}/${encodedPdf}`;
                             fileLink = `<a href="${fileUrl}" target="_blank" rel="noopener noreferrer" class="job-pdf-link">Inserat (PDF) <span>↓</span></a>`;
                         }
 

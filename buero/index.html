@@ -380,7 +380,7 @@
 
                         const titleEl = document.createElement('h4');
                         titleEl.className = 'job-title';
-                        titleEl.textContent = safeTitle;
+                        titleEl.textContent = title;
                         jobItem.appendChild(titleEl);
 
                         const descEl = document.createElement('div');
@@ -400,7 +400,10 @@
                             pdfLink.target = '_blank';
                             pdfLink.rel = 'noopener noreferrer';
                             pdfLink.className = 'job-pdf-link';
-                            pdfLink.innerHTML = 'Inserat (PDF) <span>↓</span>';
+                            pdfLink.textContent = 'Inserat (PDF) ';
+                            const pdfArrow = document.createElement('span');
+                            pdfArrow.textContent = '↓';
+                            pdfLink.appendChild(pdfArrow);
                             actionsEl.appendChild(pdfLink);
                         }
 
@@ -409,7 +412,10 @@
                         const subject = encodeURIComponent(`Bewerbung: ${title}`);
                         applyLink.href = `mailto:${validEmail}?subject=${subject}`;
                         applyLink.className = 'job-apply-link';
-                        applyLink.innerHTML = 'Bewerben <span>↗</span>';
+                        applyLink.textContent = 'Bewerben ';
+                        const applyArrow = document.createElement('span');
+                        applyArrow.textContent = '↗';
+                        applyLink.appendChild(applyArrow);
                         actionsEl.appendChild(applyLink);
 
                         jobItem.appendChild(actionsEl);

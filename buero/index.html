@@ -228,21 +228,49 @@
 
                     // file fields in Pocketbase are arrays of filenames under record[field]
                     const fileField = rec.image || rec.avatar || rec.photo || null;
-                    let imageHtml = '';
+
+                    // Clear existing content
+                    el.innerHTML = '';
+
+                    const fragment = document.createDocumentFragment();
+
                     if (fileField && Array.isArray(fileField) && fileField.length > 0) {
                         const filename = fileField[0];
                         // Encode URI component is already a form of sanitization for the URL part, but good to be safe.
                         const imageUrl = `${PB_BASE}/api/files/profile/${rec.id}/image/${encodeURIComponent(filename)}`;
-                        imageHtml = `
-                        <div class="profile-image-wrap">
-                            <img class="profile-image" src="${imageUrl}" alt="${safeName}">
-                        </div>`;
+
+                        const imageWrap = document.createElement('div');
+                        imageWrap.className = 'profile-image-wrap';
+
+                        const img = document.createElement('img');
+                        img.className = 'profile-image';
+                        img.src = imageUrl;
+                        img.alt = safeName;
+
+                        imageWrap.appendChild(img);
+                        fragment.appendChild(imageWrap);
                     }
 
-                    el.innerHTML = `${imageHtml}
-                        <h3><a href="mailto:${safeEmail}" class="profile-name-link">${safeName}</a></h3>
-                        <p class="profile-subtitle">${safeTitle}</p>
-                        <p class="profile-bio">${safeBio}</p>`;
+                    const heading = document.createElement('h3');
+                    const link = document.createElement('a');
+                    link.href = `mailto:${safeEmail}`;
+                    link.className = 'profile-name-link';
+                    link.textContent = safeName;
+                    heading.appendChild(link);
+                    fragment.appendChild(heading);
+
+                    const subtitleEl = document.createElement('p');
+                    subtitleEl.className = 'profile-subtitle';
+                    subtitleEl.textContent = safeTitle;
+                    fragment.appendChild(subtitleEl);
+
+                    const bioEl = document.createElement('p');
+                    bioEl.className = 'profile-bio';
+                    // Use sanitized HTML for bio to preserve allowed formatting.
+                    bioEl.innerHTML = safeBio;
+                    fragment.appendChild(bioEl);
+
+                    el.appendChild(fragment);
                 })
                 .catch(err => {
                     console.log('profile load error', err);

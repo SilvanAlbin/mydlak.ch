@@ -589,11 +589,6 @@ footer p {
     transform: translate(3px, -3px);
 }
 
-.contact-socials {
-    display: flex;
-    gap: 20px;
-}
-
 .contact-social-link {
     display: inline-flex;
     align-items: center;

@@ -237,7 +237,7 @@
                     if (fileField && Array.isArray(fileField) && fileField.length > 0) {
                         const filename = fileField[0];
                         // Encode URI component is already a form of sanitization for the URL part, but good to be safe.
-                        const imageUrl = `${PB_BASE}/api/files/profile/${rec.id}/image/${encodeURIComponent(filename)}`;
+                        const imageUrl = `${PB_BASE}/api/files/profile/${rec.id}/${encodeURIComponent(filename)}`;
 
                         const imageWrap = document.createElement('div');
                         imageWrap.className = 'profile-image-wrap';
